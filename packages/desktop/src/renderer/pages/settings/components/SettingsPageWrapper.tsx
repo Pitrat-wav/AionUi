@@ -7,6 +7,7 @@ import { type IExtensionSettingsTab } from '@/common/adapter/ipcBridge';
 import { useExtensionSettingsTabs } from '@/renderer/hooks/system/useExtensionSettingsTabs';
 import {
   Cat,
+  Brain,
   Communication,
   Computer,
   Earth,
@@ -53,6 +54,12 @@ export function getBuiltinSettingsNavItems(isDesktop: boolean, t: TranslateFn): 
       label: t('settings.capabilities', { defaultValue: 'Capabilities' }),
       icon: <Lightning theme='outline' size='16' />,
       path: 'capabilities',
+    },
+    'agent-os': {
+      id: 'agent-os',
+      label: t('settings.agentOS.nav'),
+      icon: <Brain theme='outline' size='16' />,
+      path: 'agent-os',
     },
     display: {
       id: 'display',

@@ -5,6 +5,7 @@ import { useExtI18n } from '@/renderer/hooks/system/useExtI18n';
 import { useExtensionSettingsTabs } from '@/renderer/hooks/system/useExtensionSettingsTabs';
 import {
   Cat,
+  Brain,
   Communication,
   Computer,
   Earth,
@@ -29,6 +30,7 @@ export const BUILTIN_TAB_IDS = [
   'model',
   'assistants',
   'capabilities',
+  'agent-os',
   'display',
   'webui',
   'pet',
@@ -99,6 +101,12 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
         label: t('settings.capabilities', { defaultValue: 'Capabilities' }),
         icon: <Lightning />,
         path: 'capabilities',
+      },
+      'agent-os': {
+        id: 'agent-os',
+        label: t('settings.agentOS.nav'),
+        icon: <Brain />,
+        path: 'agent-os',
       },
       display: { id: 'display', label: t('settings.display'), icon: <Computer />, path: 'display' },
       webui: {

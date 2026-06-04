@@ -22,6 +22,8 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import BoardView from './components/BoardView';
 import TaskDrawer from './components/TaskDrawer';
+import { useNotebookLm } from './hooks/useNotebookLm';
+import { useObsidianMemory } from './hooks/useObsidianMemory';
 import styles from './RayanOS.module.css';
 import { useAgentOsBoard } from './useAgentOsBoard';
 
@@ -93,6 +95,8 @@ const RayanOS: React.FC = () => {
   const { allMcpServers, isMcpServersLoading } = useMcpServers();
   const { teams } = useTeamList();
   const { jobs, activeCount } = useAllCronJobs();
+  const obsidianMemory = useObsidianMemory();
+  const notebookLmSettings = useNotebookLm();
   const [notebooklmInput, setNotebooklmInput] = useState('');
   const [notebooklmStarting, setNotebooklmStarting] = useState(false);
   const [taskDrawerVisible, setTaskDrawerVisible] = useState(false);
@@ -511,6 +515,37 @@ const RayanOS: React.FC = () => {
           <h3 className={styles.sectionTitle}>{t('rayan.sections.knowledgeHub')}</h3>
           <span className={styles.sectionMeta}>{t('rayan.sections.knowledgeHubMeta')}</span>
         </div>
+        <Button
+          type='secondary'
+          onClick={() => {
+            void navigate('/settings/agent-os');
+          }}
+        >
+          {t('rayan.actions.openAgentOSSettings')}
+        </Button>
+      </div>
+      <div className={styles.memoryGroup}>
+        <div className='flex items-start justify-between gap-8px'>
+          <div className='min-w-0'>
+            <h4 className={styles.memoryTitle}>{t('settings.agentOS.memory.title')}</h4>
+            <span className={styles.sectionMeta}>{t('settings.agentOS.memory.description')}</span>
+          </div>
+          <Tag color={obsidianMemory.config.enabled ? 'green' : 'gray'}>
+            {obsidianMemory.config.enabled ? t('rayan.status.enabled') : t('rayan.status.idle')}
+          </Tag>
+        </div>
+        <div className='mt-10px'>
+          <div className={styles.fieldGrid}>
+            <span className={styles.fieldLabel}>{t('settings.agentOS.memory.folderLabel')}</span>
+            <span className={styles.fieldValue}>
+              {obsidianMemory.config.vaultPath || t('settings.agentOS.memory.folderPlaceholder')}
+            </span>
+            <span className={styles.fieldLabel}>{t('settings.agentOS.memory.syncMode')}</span>
+            <span className={styles.fieldValue}>
+              {t(`settings.agentOS.memory.syncModes.${obsidianMemory.config.syncMode}`)}
+            </span>
+          </div>
+        </div>
       </div>
       <div className={styles.tableLike}>
         {[
@@ -550,6 +585,9 @@ const RayanOS: React.FC = () => {
               <Tag color={isEnabled ? 'green' : 'orange'}>
                 {isEnabled ? t('rayan.notebooklm.status.enabled') : t('rayan.notebooklm.status.needsSetup')}
               </Tag>
+              <Tag color={notebookLmSettings.config.mode === 'enterprise' ? 'arcoblue' : 'orange'}>
+                {t(`settings.agentOS.notebooklm.modes.${notebookLmSettings.config.mode}`)}
+              </Tag>
               <Tag>{t('rayan.notebooklm.status.localCli')}</Tag>
             </div>
             <h3 className={styles.notebookTitle}>{t('rayan.notebooklm.title')}</h3>
@@ -573,6 +611,14 @@ const RayanOS: React.FC = () => {
               }}
             >
               {t('rayan.notebooklm.actions.openMcp')}
+            </Button>
+            <Button
+              type='secondary'
+              onClick={() => {
+                void navigate('/settings/agent-os');
+              }}
+            >
+              {t('rayan.actions.openAgentOSSettings')}
             </Button>
           </div>
         </div>
@@ -632,8 +678,22 @@ const RayanOS: React.FC = () => {
             <div className={styles.fieldGrid}>
               <span className={styles.fieldLabel}>{t('rayan.notebooklm.fields.mcp')}</span>
               <span className={styles.fieldValue}>{notebooklmMcp?.name ?? t('rayan.notebooklm.status.notFound')}</span>
-              <span className={styles.fieldLabel}>{t('rayan.notebooklm.fields.command')}</span>
-              <span className={styles.fieldValue}>/Users/sahruh/.local/bin/notebooklm-mcp</span>
+              <span className={styles.fieldLabel}>{t('settings.agentOS.notebooklm.mode')}</span>
+              <span className={styles.fieldValue}>
+                {t(`settings.agentOS.notebooklm.modes.${notebookLmSettings.config.mode}`)}
+              </span>
+              <span className={styles.fieldLabel}>{t('settings.agentOS.notebooklm.projectNumber')}</span>
+              <span className={styles.fieldValue}>
+                {notebookLmSettings.config.enterpriseProjectNumber ||
+                  t('settings.agentOS.notebooklm.projectNumberPlaceholder')}
+              </span>
+              <span className={styles.fieldLabel}>{t('settings.agentOS.notebooklm.defaultNotebookId')}</span>
+              <span className={styles.fieldValue}>
+                {notebookLmSettings.config.defaultNotebookId ||
+                  t('settings.agentOS.notebooklm.defaultNotebookIdPlaceholder')}
+              </span>
+              <span className={styles.fieldLabel}>{t('settings.agentOS.notebooklm.enterpriseEndpoint')}</span>
+              <span className={styles.fieldValue}>{notebookLmSettings.enterpriseEndpoint}</span>
               <span className={styles.fieldLabel}>{t('rayan.notebooklm.fields.mode')}</span>
               <span className={styles.fieldValue}>stdio</span>
               <span className={styles.fieldLabel}>{t('rayan.notebooklm.fields.auth')}</span>

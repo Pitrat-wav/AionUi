@@ -935,5 +935,60 @@
     "pendingTimeout": "승인 요청이 만료되었습니다 (5분). 다시 시도해주세요.",
     "pendingCancel": "취소",
     "pendingTimeRemaining": "남은 시간: {{time}}"
+  },
+  "agentOS": {
+    "nav": "Agent OS",
+    "title": "Agent OS",
+    "subtitle": "Configure shared memory, Obsidian, and NotebookLM control settings for RayanOS.",
+    "reset": "Reset",
+    "memory": {
+      "title": "Obsidian Shared Memory",
+      "description": "Use a human-editable Obsidian folder as the shared memory layer for agents and projects.",
+      "saveFailed": "Failed to save shared memory settings",
+      "folderSaved": "Shared memory folder saved",
+      "folderHint": "Choose a folder inside your Obsidian vault. RayanOS will keep agent memory notes there and index links in AionUi.",
+      "folderLabel": "Memory folder",
+      "folderPlaceholder": "Choose an Obsidian folder",
+      "chooseFolder": "Choose folder",
+      "syncMode": "Sync mode",
+      "defaultLevel": "Default memory level",
+      "restBaseUrl": "Obsidian REST URL",
+      "restApiKey": "Obsidian REST API key",
+      "restApiKeyPlaceholder": "Optional, from Obsidian Local REST API",
+      "syncModes": {
+        "manual": "Manual",
+        "onSave": "On save"
+      },
+      "levels": {
+        "session": "Session notes",
+        "project": "Project memory",
+        "longTerm": "Long-term memory"
+      }
+    },
+    "notebooklm": {
+      "title": "NotebookLM Adapter",
+      "description": "Store the NotebookLM Enterprise API target and personal mirror settings used by RayanOS workflows.",
+      "saveFailed": "Failed to save NotebookLM settings",
+      "apiBoundary": "NotebookLM Enterprise APIs support notebook and source management. Personal NotebookLM is kept as link and mirror mode only.",
+      "mode": "Mode",
+      "projectNumber": "Google Cloud project number",
+      "projectNumberPlaceholder": "PROJECT_NUMBER",
+      "location": "Location",
+      "defaultNotebookId": "Default notebook ID",
+      "defaultNotebookIdPlaceholder": "Notebook ID",
+      "enterpriseEndpoint": "Enterprise API endpoint",
+      "personalNotebookUrl": "Personal notebook URL",
+      "personalNotebookUrlPlaceholder": "https://notebooklm.google.com/...",
+      "personalMirror": "Personal mirror",
+      "modes": {
+        "enterprise": "Enterprise API",
+        "personalMirror": "Personal mirror"
+      },
+      "locations": {
+        "global": "Global",
+        "us": "US",
+        "eu": "EU"
+      }
+    }
   }
 }

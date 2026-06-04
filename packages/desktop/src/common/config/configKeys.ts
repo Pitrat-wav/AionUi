@@ -1,4 +1,6 @@
 import type { AcpInitializeResult, AcpSessionConfigOption, AcpSessionModes } from '@/common/types/platform/acpTypes';
+import type { AgentOsMemoryConfig } from '@/common/types/agentOsMemory';
+import type { NotebookLmConfig } from '@/common/types/notebooklm';
 import type { SpeechToTextConfig } from '@/common/types/provider/speech';
 import type { ICssTheme, IMcpServer, TProviderWithModel } from '@/common/config/storage';
 
@@ -40,6 +42,8 @@ export type ConfigKeyMap = {
   'css.activeThemeId': string;
   'aionrs.config': { preferredMode?: string } | undefined;
   'aionrs.defaultModel': { id: string; use_model: string } | undefined;
+  'agentOS.memory': AgentOsMemoryConfig | undefined;
+  'agentOS.notebooklm': NotebookLmConfig | undefined;
   'tools.imageGenerationModel': TProviderWithModel & { switch?: boolean };
   'tools.speechToText': SpeechToTextConfig | undefined;
   'workspace.pasteConfirm': boolean | undefined;

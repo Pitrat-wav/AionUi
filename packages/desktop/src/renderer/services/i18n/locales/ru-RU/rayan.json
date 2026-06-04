@@ -32,7 +32,8 @@
     "openTeamMode": "Открыть Team Mode",
     "openTeamModeTooltip": "Доступно, когда проект связан с командой AionUi",
     "openAutomations": "Открыть автоматизации",
-    "refreshAgents": "Обновить агентов"
+    "refreshAgents": "Обновить агентов",
+    "openAgentOSSettings": "Настройки Agent OS"
   },
   "stats": {
     "projects": "Проекты",

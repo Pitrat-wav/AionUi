@@ -32,7 +32,8 @@
     "openTeamMode": "Open Team Mode",
     "openTeamModeTooltip": "Available when this project is backed by an AionUi team",
     "openAutomations": "Open Automations",
-    "refreshAgents": "Refresh Agents"
+    "refreshAgents": "Refresh Agents",
+    "openAgentOSSettings": "Agent OS Settings"
   },
   "stats": {
     "projects": "Projects",

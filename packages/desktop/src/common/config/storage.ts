@@ -5,6 +5,8 @@
  */
 
 import type { SpeechToTextConfig } from '@/common/types/provider/speech';
+import type { AgentOsMemoryConfig } from '@/common/types/agentOsMemory';
+import type { NotebookLmConfig } from '@/common/types/notebooklm';
 import { storage } from '@office-ai/platform';
 
 // 系统配置存储
@@ -70,6 +72,8 @@ export interface IConfigStorageRefer {
     preferredMode?: string;
   };
   'aionrs.defaultModel'?: { id: string; use_model: string };
+  'agentOS.memory'?: AgentOsMemoryConfig;
+  'agentOS.notebooklm'?: NotebookLmConfig;
   'tools.imageGenerationModel': TProviderWithModel & {
     /** @deprecated Image generation is now controlled via built-in MCP server toggle */
     switch?: boolean;

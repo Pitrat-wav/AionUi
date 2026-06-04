@@ -1,0 +1,662 @@
+.shell {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  background: var(--color-bg-1);
+  color: var(--color-text-1);
+}
+
+.inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 24px 28px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.titleBlock {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 760px;
+  color: var(--color-text-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  align-items: start;
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contextPanel {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 8px;
+  background: var(--color-bg-2);
+  padding: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.statItem {
+  border: 1px solid var(--color-border-2);
+  border-radius: 8px;
+  background: var(--color-fill-1);
+  padding: 12px;
+}
+
+.statValue {
+  display: block;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 650;
+}
+
+.statLabel {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-2);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 650;
+}
+
+.sectionMeta {
+  color: var(--color-text-2);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.overviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 12px;
+}
+
+.memoryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.memoryGroup {
+  border: 1px solid var(--color-border-2);
+  border-radius: 8px;
+  background: var(--color-fill-1);
+  padding: 12px;
+}
+
+.memoryTitle {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--color-text-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(220px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.boardShell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.boardToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.column {
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 8px;
+  background: var(--color-fill-1);
+  padding: 10px;
+}
+
+.columnOver {
+  border-color: rgb(var(--arcoblue-6));
+  background: var(--color-fill-2);
+}
+
+.columnHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.columnTitle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 650;
+}
+
+.columnBody {
+  display: flex;
+  min-height: 160px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.columnEmpty {
+  min-height: 128px;
+  border: 1px dashed var(--color-border-2);
+  border-radius: 8px;
+  background: var(--color-bg-2);
+  padding: 18px 8px;
+}
+
+.taskCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 8px;
+  background: var(--color-bg-2);
+  padding: 12px;
+}
+
+.taskCardDragging {
+  opacity: 0.72;
+  box-shadow: 0 8px 24px rgba(var(--gray-10), 0.12);
+}
+
+.dragButton {
+  flex: 0 0 auto;
+  margin-top: -2px;
+}
+
+.taskTitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 6px 8px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.fieldLabel {
+  color: var(--color-text-3);
+}
+
+.fieldValue {
+  min-width: 0;
+  color: var(--color-text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tagRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.taskFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.taskDrawerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.taskDrawerField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.agentGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.notebookHero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(var(--arcoblue-6), 0.12), transparent 28%),
+    linear-gradient(135deg, var(--color-fill-1), var(--color-bg-2));
+  padding: 18px;
+}
+
+.notebookTitle {
+  margin: 10px 0 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.notebookSubtitle {
+  margin: 6px 0 0;
+  max-width: 720px;
+  color: var(--color-text-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.notebookActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.notebookGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.notebookChatShell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 10px;
+  background: var(--color-bg-2);
+  padding: 14px;
+}
+
+.notebookChatHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notebookChatTitle {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 650;
+}
+
+.notebookMessages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 8px;
+  background: var(--color-fill-1);
+  padding: 12px;
+}
+
+.notebookBubbleAssistant {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  color: var(--color-text-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.notebookBubbleAssistant p {
+  margin: 4px 0 0;
+}
+
+.notebookPromptGrid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.notebookComposer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.notebookWorkflowGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.notebookCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 8px;
+  background: var(--color-fill-1);
+  padding: 12px;
+}
+
+.commandList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.commandRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.commandLabel {
+  color: var(--color-text-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.commandValue {
+  display: block;
+  overflow-x: auto;
+  border: 1px solid var(--color-border-2);
+  border-radius: 6px;
+  background: var(--color-bg-2);
+  color: var(--color-text-1);
+  padding: 7px 8px;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.notebookWorkflowText {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+@media (max-width: 1100px) {
+  .notebookGrid,
+  .notebookWorkflowGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .notebookHero {
+    flex-direction: column;
+  }
+
+  .notebookActions {
+    justify-content: flex-start;
+  }
+
+  .notebookChatHeader,
+  .notebookComposer {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.agentCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 8px;
+  background: var(--color-fill-1);
+  padding: 14px;
+}
+
+.agentHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.agentName {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 650;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric {
+  border: 1px solid var(--color-border-2);
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.metricValue {
+  display: block;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 650;
+}
+
+.metricLabel {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-text-3);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.tableLike {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px 120px;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--color-border-2);
+  border-radius: 8px;
+  background: var(--color-fill-1);
+  padding: 10px 12px;
+}
+
+.rowTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.rowMeta {
+  min-width: 0;
+  color: var(--color-text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.contextSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contextTitle {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.contextValue {
+  color: var(--color-text-2);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+@media (max-width: 1180px) {
+  .workspaceGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contextPanel {
+    position: static;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+
+  .agentGrid,
+  .overviewGrid,
+  .memoryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .inner {
+    padding: 14px;
+  }
+
+  .header {
+    flex-direction: column;
+  }
+
+  .toolbar {
+    justify-content: flex-start;
+  }
+
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

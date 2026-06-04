@@ -1,5 +1,7 @@
 import classNames from 'classnames';
+import { Tooltip } from '@arco-design/web-react';
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { usePreviewContext } from '@renderer/pages/conversation/Preview/context/PreviewContext';
 import { cleanupSiderTooltips, getSiderTooltipProps } from '@renderer/utils/ui/siderTooltip';
@@ -14,6 +16,7 @@ import SiderFooter from './SiderFooter';
 import CronJobSiderSection from './CronJobSiderSection';
 import TeamSiderSection from './TeamSiderSection';
 import siderStyles from './Sider.module.css';
+import { Brain, Checklist, FileText, FolderOpen, Robot } from '@icon-park/react';
 
 const WorkspaceGroupedHistory = React.lazy(() => import('@renderer/pages/conversation/GroupedHistory'));
 const SettingsSider = React.lazy(() => import('@renderer/pages/settings/components/SettingsSider'));
@@ -25,6 +28,7 @@ interface SiderProps {
 
 const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
   const layout = useLayoutContext();
+  const { t } = useTranslation();
   const isMobile = layout?.isMobile ?? false;
   const location = useLocation();
   const { pathname, search, hash } = location;
@@ -98,6 +102,19 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
     }
   };
 
+  const handleRayanNavigate = (path: string) => {
+    cleanupSiderTooltips();
+    blurActiveElement();
+    closePreview();
+    setIsBatchMode(false);
+    Promise.resolve(navigate(path)).catch((error) => {
+      console.error('Navigation failed:', error);
+    });
+    if (onSessionClick) {
+      onSessionClick();
+    }
+  };
+
   const handleQuickThemeToggle = () => {
     void setTheme(theme === 'dark' ? 'light' : 'dark');
   };
@@ -152,6 +169,34 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
     onBatchModeChange: setIsBatchMode,
   };
 
+  const rayanNavItems = [
+    {
+      path: '/projects',
+      label: t('rayan.nav.projects'),
+      icon: <FolderOpen theme='outline' size={collapsed ? '20' : '16'} fill='currentColor' />,
+    },
+    {
+      path: '/boards',
+      label: t('rayan.nav.boards'),
+      icon: <Checklist theme='outline' size={collapsed ? '20' : '16'} fill='currentColor' />,
+    },
+    {
+      path: '/agent-dashboard',
+      label: t('rayan.nav.agents'),
+      icon: <Robot theme='outline' size={collapsed ? '20' : '16'} fill='currentColor' />,
+    },
+    {
+      path: '/knowledge',
+      label: t('rayan.nav.knowledge'),
+      icon: <Brain theme='outline' size={collapsed ? '20' : '16'} fill='currentColor' />,
+    },
+    {
+      path: '/notebooklm',
+      label: t('rayan.nav.notebooklm'),
+      icon: <FileText theme='outline' size={collapsed ? '20' : '16'} fill='currentColor' />,
+    },
+  ];
+
   return (
     <div className='size-full flex flex-col'>
       {/* Main content area */}
@@ -186,6 +231,39 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
               siderTooltipProps={siderTooltipProps}
               onClick={handleScheduledClick}
             />
+            {rayanNavItems.map((item) =>
+              collapsed ? (
+                <Tooltip {...siderTooltipProps} key={item.path} content={item.label} position='right'>
+                  <div
+                    className={classNames(
+                      'w-full h-34px flex items-center justify-center cursor-pointer transition-colors rd-8px text-t-primary',
+                      pathname === item.path ? 'bg-fill-3' : 'hover:bg-fill-3 active:bg-fill-4'
+                    )}
+                    onClick={() => handleRayanNavigate(item.path)}
+                  >
+                    {item.icon}
+                  </div>
+                </Tooltip>
+              ) : (
+                <Tooltip {...siderTooltipProps} key={item.path} content={item.label} position='right'>
+                  <div
+                    className={classNames(
+                      'box-border group h-34px w-full flex items-center justify-start gap-8px pl-10px pr-8px rd-0.5rem cursor-pointer shrink-0 transition-all text-t-primary',
+                      isMobile && 'sider-action-btn-mobile',
+                      pathname === item.path ? 'bg-fill-3' : 'hover:bg-fill-3 active:bg-fill-4'
+                    )}
+                    onClick={() => handleRayanNavigate(item.path)}
+                  >
+                    <span className='size-22px flex items-center justify-center shrink-0 text-t-primary'>
+                      {item.icon}
+                    </span>
+                    <span className='collapsed-hidden text-t-primary text-14px font-[500] leading-24px'>
+                      {item.label}
+                    </span>
+                  </div>
+                </Tooltip>
+              )
+            )}
             {/* Divider between fixed top nav and scrollable content area */}
             <div
               className={classNames(

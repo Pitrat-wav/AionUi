@@ -1,0 +1,248 @@
+{
+  "title": "Rayan OS",
+  "subtitle": "Project operating layer for boards, agents, knowledge, files, and context. It reuses AionUi Core services instead of replacing them.",
+  "projectLabel": "Project",
+  "demoProjectName": "OML",
+  "liveData": "Live AionUi data",
+  "layerNote": "Presentation layer",
+  "nav": {
+    "projects": "Projects",
+    "boards": "Boards",
+    "agents": "Agents",
+    "knowledge": "Knowledge",
+    "notebooklm": "NotebookLM"
+  },
+  "tabs": {
+    "overview": "Overview",
+    "board": "Board",
+    "knowledge": "Knowledge",
+    "agents": "Agents",
+    "files": "Files",
+    "activity": "Activity",
+    "notebooklm": "NotebookLM"
+  },
+  "workspace": {
+    "awaitingWorkspace": "Workspace not linked yet"
+  },
+  "project": {
+    "teamBacked": "Team linked",
+    "presentationShell": "Local shell"
+  },
+  "actions": {
+    "openTeamMode": "Open Team Mode",
+    "openTeamModeTooltip": "Available when this project is backed by an AionUi team",
+    "openAutomations": "Open Automations",
+    "refreshAgents": "Refresh Agents"
+  },
+  "stats": {
+    "projects": "Projects",
+    "boardCards": "Board cards",
+    "availableAgents": "Available agents",
+    "connectedTools": "Connected MCP tools"
+  },
+  "sections": {
+    "projectOverview": "Project Overview",
+    "workspaceMemory": "Workspace Memory",
+    "agenticBoard": "Agentic Board",
+    "agenticBoardMeta": "Tasks are shown as agent-owned work, not plain todos.",
+    "knowledgeHub": "Knowledge Hub",
+    "knowledgeHubMeta": "Unified view for project sources using existing file and context systems.",
+    "agentDashboard": "Agent Dashboard",
+    "agentDashboardMeta": "Agents are represented as teammates with assigned work and readiness signals.",
+    "projectFiles": "Project Files",
+    "activity": "Activity",
+    "activityMeta": "Recent project, team, and automation signals."
+  },
+  "columns": {
+    "inbox": "Inbox",
+    "todo": "Todo",
+    "doing": "Doing",
+    "agentWorking": "Agent Working",
+    "review": "Review",
+    "done": "Done"
+  },
+  "fields": {
+    "owner": "Owner",
+    "knowledge": "Knowledge",
+    "files": "Files",
+    "linked": "Linked"
+  },
+  "priorities": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "status": {
+    "available": "Available",
+    "unavailable": "Unavailable",
+    "enabled": "Enabled",
+    "ready": "Ready",
+    "active": "Active",
+    "idle": "Idle",
+    "notTracked": "Not tracked"
+  },
+  "cards": {
+    "omlParser": {
+      "title": "OML Parser Fix"
+    },
+    "marketResearch": {
+      "title": "Market Research"
+    },
+    "architectureReview": {
+      "title": "Architecture Review"
+    }
+  },
+  "knowledge": {
+    "omlDocs": "OML Docs",
+    "parserSpec": "Parser Spec",
+    "researchNotes": "Research Notes",
+    "githubContext": "GitHub Context",
+    "architectureNotes": "Architecture Notes",
+    "mcpCatalog": "MCP Catalog"
+  },
+  "tags": {
+    "code": "Code",
+    "parser": "Parser",
+    "research": "Research",
+    "strategy": "Strategy",
+    "architecture": "Architecture",
+    "review": "Review"
+  },
+  "memory": {
+    "goals": "Goals",
+    "knowledge": "Knowledge",
+    "execution": "Execution",
+    "goalAgentOS": "Turn AionUi into an Agent OS layer",
+    "goalCoreSafe": "Do not modify Core, ACP, MCP, runtime, or permissions",
+    "goalProjectFlow": "Make projects visible through boards and context",
+    "executionBoard": "Kanban workflow",
+    "executionAssignment": "Agent assignment",
+    "executionContext": "Right context panel"
+  },
+  "metrics": {
+    "projectAgents": "Project agents",
+    "activeAutomations": "Active automations",
+    "mcpTools": "MCP tools",
+    "assignedTasks": "Assigned tasks",
+    "knowledgeSources": "Knowledge sources",
+    "activeProjects": "Active projects",
+    "cost": "Cost",
+    "readiness": "Readiness",
+    "teamCapable": "Team capable"
+  },
+  "sources": {
+    "obsidian": "Obsidian",
+    "markdown": "Markdown",
+    "github": "GitHub repositories",
+    "pdf": "PDFs",
+    "documents": "Documents"
+  },
+  "activity": {
+    "teamProject": "Team project",
+    "layerInstalled": "Rayan Layer installed",
+    "layerInstalledMeta": "Routes, sidebar entries, board, context, knowledge, and agent dashboard are active"
+  },
+  "context": {
+    "title": "Current Context",
+    "files": "Files",
+    "memory": "Memory",
+    "mcpTools": "MCP Tools",
+    "activeAgents": "Active Agents",
+    "notes": "Context Notes",
+    "noteCoreSafe": "This layer reads existing AionUi data and does not replace orchestration, MCP, ACP, or permissions."
+  },
+  "empty": {
+    "noCards": "No cards",
+    "noFiles": "No linked files",
+    "noKnowledge": "No linked knowledge",
+    "noMcpTools": "No enabled MCP tools",
+    "noActiveAgents": "No active agents",
+    "noTasks": "暫無任務"
+  },
+  "notebooklm": {
+    "title": "NotebookLM Hub",
+    "subtitle": "A visible workspace for your local NotebookLM MCP, CLI commands, auth state, sources, and agent workflows.",
+    "status": {
+      "enabled": "MCP enabled",
+      "needsSetup": "Needs setup",
+      "localCli": "Local CLI",
+      "notFound": "Not configured"
+    },
+    "actions": {
+      "openMcp": "Open MCP Settings",
+      "openBoard": "Open Board"
+    },
+    "cards": {
+      "runtime": "Runtime",
+      "cli": "CLI Commands",
+      "sources": "Local Sources"
+    },
+    "fields": {
+      "mcp": "MCP",
+      "command": "Command",
+      "mode": "Mode",
+      "auth": "Auth"
+    },
+    "commands": {
+      "start": "Start AionUi",
+      "mcp": "Run MCP stdio",
+      "http": "Run MCP HTTP",
+      "auth": "Login",
+      "doctor": "Doctor"
+    },
+    "workflows": {
+      "ask": {
+        "title": "Ask NotebookLM",
+        "description": "Use NotebookLM as a project knowledge worker for grounded answers from your notebooks."
+      },
+      "sources": {
+        "title": "Sync Sources",
+        "description": "Send project documents, exports, and research notes into NotebookLM through your local CLI setup."
+      },
+      "export": {
+        "title": "Export Knowledge",
+        "description": "Pull NotebookLM outputs back into the workspace as notes, summaries, or research artifacts."
+      }
+    },
+    "chat": {
+      "title": "NotebookLM Chat",
+      "meta": "Starts a normal AionUi conversation with NotebookLM MCP already attached.",
+      "send": "Start chat",
+      "assistantName": "NotebookLM mode",
+      "assistantIntro": "Ask here first. AionUi will open a real chat and route the request through the existing agent, MCP, permissions, and history stack.",
+      "placeholder": "Ask NotebookLM about your notebooks, sources, project docs, or research notes...",
+      "conversationName": "NotebookLM Chat",
+      "systemPrompt": "You are in NotebookLM chat mode. Use the notebooklm MCP server as the primary knowledge source. If authentication is needed, explain the exact next step. Answer with grounded citations when the NotebookLM tool provides them.",
+      "samples": {
+        "list": "Show my NotebookLM notebooks",
+        "ask": "Ask NotebookLM what my OML project sources say about parser architecture",
+        "sources": "List available NotebookLM sources and suggest what to sync next"
+      }
+    },
+    "errors": {
+      "emptyPrompt": "Write a NotebookLM question first",
+      "noMcp": "NotebookLM MCP is not configured yet",
+      "noAgent": "No available agent found for NotebookLM chat",
+      "startFailed": "Failed to start NotebookLM chat"
+    }
+  },
+  "task": {
+    "add": "新增任務",
+    "createTitle": "建立任務",
+    "editTitle": "編輯任務",
+    "title": "標題",
+    "titlePlaceholder": "填寫工作項目名稱",
+    "column": "欄位",
+    "priority": "優先順序",
+    "tags": "標籤",
+    "listPlaceholder": "用逗號分隔多個項目",
+    "create": "建立",
+    "save": "儲存",
+    "cancel": "取消",
+    "edit": "編輯",
+    "delete": "刪除",
+    "drag": "移動卡片",
+    "unassigned": "未分配",
+    "storageFailed": "無法在本機儲存看板變更"
+  }
+}

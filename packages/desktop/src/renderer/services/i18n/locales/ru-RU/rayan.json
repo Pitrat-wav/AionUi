@@ -1,0 +1,248 @@
+{
+  "title": "Rayan OS",
+  "subtitle": "Проектный операционный слой для досок, агентов, знаний, файлов и контекста. Он использует сервисы AionUi Core вместо их замены.",
+  "projectLabel": "Проект",
+  "demoProjectName": "OML",
+  "liveData": "Живые данные AionUi",
+  "layerNote": "Presentation layer",
+  "nav": {
+    "projects": "Проекты",
+    "boards": "Доски",
+    "agents": "Агенты",
+    "knowledge": "Знания",
+    "notebooklm": "NotebookLM"
+  },
+  "tabs": {
+    "overview": "Обзор",
+    "board": "Доска",
+    "knowledge": "Знания",
+    "agents": "Агенты",
+    "files": "Файлы",
+    "activity": "Активность",
+    "notebooklm": "NotebookLM"
+  },
+  "workspace": {
+    "awaitingWorkspace": "Рабочая папка пока не связана"
+  },
+  "project": {
+    "teamBacked": "Связано с Team Mode",
+    "presentationShell": "Локальный слой"
+  },
+  "actions": {
+    "openTeamMode": "Открыть Team Mode",
+    "openTeamModeTooltip": "Доступно, когда проект связан с командой AionUi",
+    "openAutomations": "Открыть автоматизации",
+    "refreshAgents": "Обновить агентов"
+  },
+  "stats": {
+    "projects": "Проекты",
+    "boardCards": "Карточки",
+    "availableAgents": "Доступные агенты",
+    "connectedTools": "Подключенные MCP tools"
+  },
+  "sections": {
+    "projectOverview": "Обзор проекта",
+    "workspaceMemory": "Память workspace",
+    "agenticBoard": "Агентная доска",
+    "agenticBoardMeta": "Задачи показаны как работа с владельцем-агентом, а не как обычные todo.",
+    "knowledgeHub": "Knowledge Hub",
+    "knowledgeHubMeta": "Единый вид источников проекта поверх существующих файлов и контекста.",
+    "agentDashboard": "Agent Dashboard",
+    "agentDashboardMeta": "Агенты представлены как сотрудники с задачами и сигналами готовности.",
+    "projectFiles": "Файлы проекта",
+    "activity": "Активность",
+    "activityMeta": "Последние сигналы проектов, команд и автоматизаций."
+  },
+  "columns": {
+    "inbox": "Inbox",
+    "todo": "Todo",
+    "doing": "Doing",
+    "agentWorking": "Agent Working",
+    "review": "Review",
+    "done": "Done"
+  },
+  "fields": {
+    "owner": "Владелец",
+    "knowledge": "Знания",
+    "files": "Файлы",
+    "linked": "Связано"
+  },
+  "priorities": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "status": {
+    "available": "Доступен",
+    "unavailable": "Недоступен",
+    "enabled": "Включено",
+    "ready": "Готово",
+    "active": "Активно",
+    "idle": "Ожидание",
+    "notTracked": "Не отслеживается"
+  },
+  "cards": {
+    "omlParser": {
+      "title": "OML Parser Fix"
+    },
+    "marketResearch": {
+      "title": "Market Research"
+    },
+    "architectureReview": {
+      "title": "Architecture Review"
+    }
+  },
+  "knowledge": {
+    "omlDocs": "OML Docs",
+    "parserSpec": "Parser Spec",
+    "researchNotes": "Research Notes",
+    "githubContext": "GitHub Context",
+    "architectureNotes": "Architecture Notes",
+    "mcpCatalog": "MCP Catalog"
+  },
+  "tags": {
+    "code": "Код",
+    "parser": "Парсер",
+    "research": "Research",
+    "strategy": "Strategy",
+    "architecture": "Architecture",
+    "review": "Review"
+  },
+  "memory": {
+    "goals": "Цели",
+    "knowledge": "Знания",
+    "execution": "Исполнение",
+    "goalAgentOS": "Превратить AionUi в слой Agent OS",
+    "goalCoreSafe": "Не менять Core, ACP, MCP, runtime и permissions",
+    "goalProjectFlow": "Показать проекты через доски и контекст",
+    "executionBoard": "Kanban workflow",
+    "executionAssignment": "Назначение агентов",
+    "executionContext": "Правый context panel"
+  },
+  "metrics": {
+    "projectAgents": "Агенты проекта",
+    "activeAutomations": "Активные автоматизации",
+    "mcpTools": "MCP tools",
+    "assignedTasks": "Назначенные задачи",
+    "knowledgeSources": "Источники знаний",
+    "activeProjects": "Активные проекты",
+    "cost": "Стоимость",
+    "readiness": "Готовность",
+    "teamCapable": "Team capable"
+  },
+  "sources": {
+    "obsidian": "Obsidian",
+    "markdown": "Markdown",
+    "github": "GitHub repositories",
+    "pdf": "PDF",
+    "documents": "Документы"
+  },
+  "activity": {
+    "teamProject": "Team project",
+    "layerInstalled": "Rayan Layer установлен",
+    "layerInstalledMeta": "Маршруты, sidebar, доска, контекст, знания и agent dashboard активны"
+  },
+  "context": {
+    "title": "Current Context",
+    "files": "Файлы",
+    "memory": "Память",
+    "mcpTools": "MCP Tools",
+    "activeAgents": "Активные агенты",
+    "notes": "Context Notes",
+    "noteCoreSafe": "Этот слой читает существующие данные AionUi и не заменяет orchestration, MCP, ACP или permissions."
+  },
+  "empty": {
+    "noCards": "Нет карточек",
+    "noFiles": "Нет связанных файлов",
+    "noKnowledge": "Нет связанных знаний",
+    "noMcpTools": "Нет включенных MCP tools",
+    "noActiveAgents": "Нет активных агентов",
+    "noTasks": "Нет задач"
+  },
+  "notebooklm": {
+    "title": "NotebookLM Hub",
+    "subtitle": "Видимый workspace для твоего локального NotebookLM MCP, CLI-команд, авторизации, источников и агентных сценариев.",
+    "status": {
+      "enabled": "MCP включен",
+      "needsSetup": "Нужна настройка",
+      "localCli": "Локальный CLI",
+      "notFound": "Не настроен"
+    },
+    "actions": {
+      "openMcp": "Открыть MCP Settings",
+      "openBoard": "Открыть доску"
+    },
+    "cards": {
+      "runtime": "Runtime",
+      "cli": "CLI-команды",
+      "sources": "Локальные источники"
+    },
+    "fields": {
+      "mcp": "MCP",
+      "command": "Команда",
+      "mode": "Режим",
+      "auth": "Авторизация"
+    },
+    "commands": {
+      "start": "Запустить AionUi",
+      "mcp": "Запустить MCP stdio",
+      "http": "Запустить MCP HTTP",
+      "auth": "Логин",
+      "doctor": "Диагностика"
+    },
+    "workflows": {
+      "ask": {
+        "title": "Спросить NotebookLM",
+        "description": "Использовать NotebookLM как проектного knowledge-worker для ответов по твоим notebooks."
+      },
+      "sources": {
+        "title": "Синхронизировать источники",
+        "description": "Отправлять документы проекта, exports и research notes в NotebookLM через локальный CLI."
+      },
+      "export": {
+        "title": "Экспортировать знания",
+        "description": "Возвращать результаты NotebookLM в workspace как заметки, summaries или research artifacts."
+      }
+    },
+    "chat": {
+      "title": "NotebookLM Chat",
+      "meta": "Создает обычный AionUi conversation, где NotebookLM MCP уже подключен.",
+      "send": "Начать чат",
+      "assistantName": "NotebookLM mode",
+      "assistantIntro": "Пиши вопрос здесь. AionUi откроет настоящий чат и проведет запрос через существующего агента, MCP, permissions и history.",
+      "placeholder": "Спроси NotebookLM про notebooks, sources, docs проекта или research notes...",
+      "conversationName": "NotebookLM Chat",
+      "systemPrompt": "Ты работаешь в режиме NotebookLM chat. Используй MCP server notebooklm как основной источник знаний. Если нужна авторизация, объясни точный следующий шаг. Когда NotebookLM tool дает citations, отвечай с опорой на них.",
+      "samples": {
+        "list": "Покажи мои NotebookLM notebooks",
+        "ask": "Спроси NotebookLM, что источники OML говорят про архитектуру parser",
+        "sources": "Покажи доступные NotebookLM sources и предложи, что синхронизировать дальше"
+      }
+    },
+    "errors": {
+      "emptyPrompt": "Сначала напиши вопрос для NotebookLM",
+      "noMcp": "NotebookLM MCP еще не настроен",
+      "noAgent": "Нет доступного агента для NotebookLM chat",
+      "startFailed": "Не удалось начать NotebookLM chat"
+    }
+  },
+  "task": {
+    "add": "Добавить задачу",
+    "createTitle": "Создать задачу",
+    "editTitle": "Редактировать задачу",
+    "title": "Название",
+    "titlePlaceholder": "Назови рабочий элемент",
+    "column": "Колонка",
+    "priority": "Приоритет",
+    "tags": "Теги",
+    "listPlaceholder": "Элементы через запятую",
+    "create": "Создать",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "edit": "Редактировать",
+    "delete": "Удалить",
+    "drag": "Переместить карточку",
+    "unassigned": "Без владельца",
+    "storageFailed": "Не удалось сохранить изменения доски локально"
+  }
+}
